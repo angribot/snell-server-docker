@@ -10,7 +10,7 @@
 - 推荐使用 `host` 网络模式
 - 不依赖挂载配置文件
 - 使用环境变量生成运行配置
-- 运行容器时必须启用 Docker init：`docker run --init` 或 Compose `init: true`
+- 停止容器时立即退出，无需启用 Docker init；请勿用 `--stop-signal` 或 Compose `stop_signal` 覆盖停止信号
 
 ## 快速开始
 
@@ -19,7 +19,6 @@
 ```shell
 docker run -d \
   --name snell \
-  --init \
   --network host \
   -e PSK=your_secure_password \
   angribot/snell:latest
@@ -33,7 +32,6 @@ services:
     image: angribot/snell:latest
     container_name: snell
     restart: always
-    init: true
     network_mode: host
     environment:
       PSK: your_secure_password

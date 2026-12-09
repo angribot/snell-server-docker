@@ -56,4 +56,7 @@ COPY --from=builder /runtime/ /
 COPY --from=builder --chmod=0755 /tmp/snell-build/snell-server /snell/snell-server
 COPY entrypoint.sh runtime-config.sh /snell/
 
+# snell-server installs no SIGTERM handler, so as PID 1 it ignores SIGTERM.
+STOPSIGNAL SIGKILL
+
 ENTRYPOINT ["/snell/entrypoint.sh"]

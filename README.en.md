@@ -10,7 +10,7 @@ A Snell Server Docker image for Linux server/VPS deployments.
 - `host` networking is the recommended mode
 - No mounted config file required
 - Runtime configuration is generated from environment variables
-- Containers must enable Docker init at runtime: `docker run --init` or Compose `init: true`
+- Containers exit immediately on stop without Docker init; do not override the stop signal with `--stop-signal` or Compose `stop_signal`
 
 ## Quick Start
 
@@ -19,7 +19,6 @@ A Snell Server Docker image for Linux server/VPS deployments.
 ```shell
 docker run -d \
   --name snell \
-  --init \
   --network host \
   -e PSK=your_secure_password \
   angribot/snell:latest
@@ -33,7 +32,6 @@ services:
     image: angribot/snell:latest
     container_name: snell
     restart: always
-    init: true
     network_mode: host
     environment:
       PSK: your_secure_password
